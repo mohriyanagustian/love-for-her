@@ -1,0 +1,51 @@
+
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Untuk Kamu ❤️</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;overflow:hidden;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd3e0);display:flex;justify-content:center;align-items:center;height:100vh}
+.hearts{position:fixed;inset:0;pointer-events:none}
+.heart{position:absolute;color:#fff;opacity:.7;animation:float 10s linear infinite}
+@keyframes float{from{transform:translateY(100vh)}to{transform:translateY(-120px)}}
+.card{display:none;width:92%;max-width:650px;background:rgba(255,255,255,.96);
+border-radius:30px;padding:24px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.25);color:#333}
+.active{display:block;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:scale(.95)}to{opacity:1}}
+img{width:100%;height:380px;object-fit:cover;border-radius:20px}
+h1,h2{color:#d63384} p{line-height:1.8}
+.btn{background:#d63384;color:#fff;border:none;padding:12px 24px;border-radius:50px;cursor:pointer}
+.small{font-style:italic;color:#666}
+</style></head><body>
+<div class="hearts" id="hearts"></div>
+
+<div class="card active" id="s0">
+<h1>💌 Surat Cinta Digital</h1>
+<p>Hai sayang, aku menyiapkan perjalanan kecil berisi kenangan dan perasaan yang ingin kusampaikan.</p>
+<button class="btn" onclick="show(1)">Buka ❤️</button>
+</div>
+
+<div class="card" id="s1"><img src="foto1.jpeg"><h2>Kenangan Pertama</h2><p>Terima kasih telah hadir. Sejak mengenalmu, hari-hariku terasa lebih hangat dan berwarna.</p><button class="btn" onclick="show(2)">Lanjut</button></div>
+
+<div class="card" id="s2"><img src="foto2.jpeg"><h2>Senyummu</h2><p>Senyummu selalu mampu membuat hari yang berat terasa lebih ringan.</p><button class="btn" onclick="show(3)">Lanjut</button></div>
+
+<div class="card" id="s3"><img src="foto3.jpeg"><h2>Kebersamaan</h2><p>Momen sederhana bersamamu sering kali menjadi kenangan paling berharga.</p><button class="btn" onclick="show(4)">Lanjut</button></div>
+
+<div class="card" id="s4"><img src="foto4.jpeg"><h2>Harapan</h2><p>Aku berharap kita bisa terus bertumbuh, tertawa, dan menciptakan banyak cerita indah bersama.</p><button class="btn" onclick="show(5)">Pesan Terakhir</button></div>
+
+<div class="card" id="s5">
+<h1>❤️ Aku Sayang Kamu ❤️</h1>
+<p>Terima kasih sudah menjadi bagian terindah dalam hidupku.</p>
+<p>Aku mungkin tidak selalu sempurna, tetapi aku akan selalu berusaha membuatmu merasa dicintai, dihargai, dan ditemani.</p>
+<p class="small">Hari ini, besok, dan seterusnya. ❤️</p>
+<button class="btn" onclick="love()">Klik Aku</button>
+</div>
+
+<script>
+function show(n){document.querySelectorAll('.card').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');}
+function love(){alert('I Love You ❤️ Terima kasih sudah hadir dalam hidupku.');}
+for(let i=0;i<30;i++){let h=document.createElement('div');h.className='heart';h.innerHTML=['❤️','💕','💖'][i%3];
+h.style.left=Math.random()*100+'%';h.style.animationDelay=(Math.random()*8)+'s';h.style.fontSize=(18+Math.random()*20)+'px';
+document.getElementById('hearts').appendChild(h);}
+</script>
+</body></html>
